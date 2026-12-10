@@ -1,17 +1,50 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Effect of land surface anisotropy on remote sensing images</title>
+<title>Land surface anisotropy and remote sensing images - RAQRS 2024</title>
 <style>
-  html,body{margin:0;height:100%;background:#111;display:flex;align-items:center;justify-content:center}
-  .slide{position:relative;background:#fff;aspect-ratio:16/9;width:min(100vw,calc(100vh*16/9));container-type:inline-size;font-family:Calibri,Carlito,Arial,sans-serif;overflow:hidden}
+  body { margin: 0; font-family: system-ui, sans-serif; background: #111; color: #eee; display: flex; flex-direction: column; align-items: center; padding: 2rem 1rem; }
+  h1 { font-weight: 500; font-size: 1.4rem; text-align: center; }
+  .frame { width: 960px; max-width: 100%; border-radius: 6px; overflow: hidden; }
+  .slide{position:relative;background:#fff;aspect-ratio:16/9;width:100%;container-type:inline-size;font-family:Calibri,Carlito,Arial,sans-serif;overflow:hidden}
   .slide>*,.slide .grp>*{position:absolute;box-sizing:border-box}
   img{display:block}
   .title{left:0;top:0.0603%;width:100%;height:7.6293%;background:#FFECB3;font-size:2.917cqw;font-weight:bold;padding:0.5cqw 0.8cqw;white-space:nowrap}
   .cap{text-align:center;font-size:1.875cqw;line-height:1.2}
-  a{color:#0563C1}
-</style></head><body>
-<div class="slide">
+  .slide a{color:#0563C1}
+  a { color: #8ab4f8; }
+  .about { margin-top: 1.5rem; width: 960px; max-width: 100%; text-align: center; }
+  .about p { margin: .4rem 0; }
+  .about a.name { color: inherit; text-decoration: underline dotted; }
+  .btn { display: inline-block; margin-top: .8rem; padding: .7rem 1.4rem; border: 0; border-radius: 999px; background: #fff; color: #111; font: 600 1rem system-ui, sans-serif; cursor: pointer; }
+  .btn:hover { background: #e8eefc; }
+  /* ---------- full presentation viewer (light) ---------- */
+  #viewer { position: fixed; inset: 0; z-index: 100; background: #f4f6fa; color: #1c2430; display: none; flex-direction: column; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #viewer.open { display: flex; }
+  .vbar { display: flex; align-items: center; gap: .75rem; padding: .6rem 1rem; min-height: 44px; box-sizing: border-box; }
+  .vbar .vtitle { flex: 1; font-size: .85rem; color: #5b6676; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vbar .vcount { font-size: .85rem; color: #5b6676; font-variant-numeric: tabular-nums; }
+  .ibtn { width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: #1c2430; font-size: 1.2rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .ibtn:hover { background: #e3e8f1; }
+  .vstage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; position: relative; padding: 0 56px; }
+  .vcard { position: relative; width: min(100%, calc((100vh - 110px) * 16 / 9)); aspect-ratio: 16/9; background: #fff; border-radius: 10px; box-shadow: 0 10px 40px rgba(20,30,60,.14), 0 2px 8px rgba(20,30,60,.08); overflow: hidden; }
+  .vcard img.vs { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .vcard .live { position: absolute; inset: 0; }
+  .navb { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(20,30,60,.18); font-size: 1.3rem; color: #1c2430; cursor: pointer; }
+  .navb:hover { background: #e8eefc; }
+  .navb:disabled { opacity: .3; cursor: default; }
+  #vprev { left: 6px; } #vnext { right: 6px; }
+  .vprog { height: 4px; background: #dde3ee; margin: .6rem 1rem 1rem; border-radius: 2px; overflow: hidden; cursor: pointer; }
+  .vprog > div { height: 100%; width: 0; background: #3b6cf6; transition: width .2s; }
+  @media (max-width: 700px) { .vstage { padding: 0 8px; } .navb { display: none; } }
+</style>
+</head>
+<body>
+  <h1>Land surface anisotropy and remote sensing images &mdash; RAQRS 2024</h1>
+  <div class="frame">
+<div class="slide" id="slide2">
   <img src="animation.gif" alt="DART animation" style="left:27.1689%;top:14.8148%;width:69.3867%;height:70.3704%">
   <div class="title">What is the effect of land surface anisotropy on remote sensing images?</div>
   <img src="ripperdan_map.png" alt="Ripperdan site map" style="left:1.3365%;top:31.9734%;width:22.3863%;height:36.7794%;border:1px solid #000">
@@ -21,4 +54,96 @@
   <div class="cap" style="left:1.3365%;top:87.7409%;width:22.3863%;height:9.4245%">Ripperdan, California 36°51′05″N 120°03′22″W</div>
   <div style="left:31.9432%;top:91.7800%;width:50.5227%;height:5.3854%;font-size:1.875cqw"><a href="https://dart.omp.eu/#/" target="_blank" rel="noopener">https://dart.omp.eu/#/</a></div>
 </div>
-</body></html>
+  </div>
+  <div class="about">
+    <p>This is one slide of <a class="name" href="mailto:jonathan.leontavares@vito.be">Jonathan Le&oacute;n-Tavares</a>&rsquo;s presentation at the RAQRS 2024 symposium.</p>
+    <p>For the full presentation:</p>
+    <button class="btn" id="openDeck" type="button">View the full presentation &rarr;</button>
+  </div>
+
+  <div id="viewer" role="dialog" aria-modal="true" aria-label="Full presentation">
+    <div class="vbar">
+      <div class="vtitle">Retrieving land surface reflectance anisotropy with Sentinel-3 observations and prior BRDF model constraints &middot; RAQRS 2024</div>
+      <div class="vcount" id="vcount"></div>
+      <button class="ibtn" id="vfs" title="Full screen (F)" aria-label="Toggle full screen">&#x26F6;</button>
+      <button class="ibtn" id="vclose" title="Close (Esc)" aria-label="Close">&#x2715;</button>
+    </div>
+    <div class="vstage">
+      <button class="navb" id="vprev" aria-label="Previous slide">&#x2039;</button>
+      <div class="vcard" id="vcard"></div>
+      <button class="navb" id="vnext" aria-label="Next slide">&#x203A;</button>
+    </div>
+    <div class="vprog" id="vprog"><div id="vbarfill"></div></div>
+  </div>
+
+<script>
+(function () {
+  var N = 29, LIVE = 2, cur = 1;
+  var viewer = document.getElementById('viewer'), card = document.getElementById('vcard');
+  var count = document.getElementById('vcount'), fill = document.getElementById('vbarfill');
+  var prev = document.getElementById('vprev'), next = document.getElementById('vnext');
+  var cache = {};
+  function src(i) { return 'deck/s' + (i < 10 ? '0' : '') + i + '.webp'; }
+  function preload(i) { if (i >= 1 && i <= N && !cache[i]) { var im = new Image(); im.src = src(i); cache[i] = im; } }
+  function render() {
+    card.innerHTML = '';
+    if (cur === LIVE) {
+      var d = document.createElement('div'); d.className = 'live';
+      var c = document.getElementById('slide2').cloneNode(true); c.removeAttribute('id'); c.style.width = '100%';
+      d.appendChild(c); card.appendChild(d);
+    } else {
+      var im = document.createElement('img'); im.className = 'vs'; im.src = src(cur); im.alt = 'Slide ' + cur; im.draggable = false; card.appendChild(im);
+    }
+    count.textContent = cur + ' / ' + N;
+    fill.style.width = (cur / N * 100) + '%';
+    prev.disabled = cur === 1; next.disabled = cur === N;
+    preload(cur + 1); preload(cur - 1); preload(cur + 2);
+    if (viewer.classList.contains('open')) history.replaceState(null, '', '#slide-' + cur);
+  }
+  function go(i) { cur = Math.max(1, Math.min(N, i)); render(); }
+  function open(n) {
+    viewer.classList.add('open'); document.body.style.overflow = 'hidden'; go(n || cur);
+  }
+  function close() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    viewer.classList.remove('open'); document.body.style.overflow = '';
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  function toggleFs() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (viewer.requestFullscreen) viewer.requestFullscreen().catch(function () {});
+  }
+  document.getElementById('openDeck').addEventListener('click', function () {
+    open(1); toggleFs();
+  });
+  document.getElementById('vclose').addEventListener('click', close);
+  document.getElementById('vfs').addEventListener('click', toggleFs);
+  prev.addEventListener('click', function () { go(cur - 1); });
+  next.addEventListener('click', function () { go(cur + 1); });
+  card.addEventListener('click', function (e) {
+    var r = card.getBoundingClientRect(); if (e.target.closest('a')) return;
+    go(e.clientX - r.left > r.width / 2 ? cur + 1 : cur - 1);
+  });
+  document.getElementById('vprog').addEventListener('click', function (e) {
+    var r = this.getBoundingClientRect(); go(Math.ceil((e.clientX - r.left) / r.width * N));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!viewer.classList.contains('open')) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { go(cur + 1); e.preventDefault(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { go(cur - 1); e.preventDefault(); }
+    else if (k === 'Home') go(1); else if (k === 'End') go(N);
+    else if (k === 'f' || k === 'F') toggleFs();
+    else if (k === 'Escape') close();
+  });
+  var tx = null;
+  card.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  card.addEventListener('touchend', function (e) {
+    if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+  });
+  var m = location.hash.match(/^#slide-(\d+)$/); if (m) open(parseInt(m[1], 10));
+})();
+</script>
+</body>
+</html>
