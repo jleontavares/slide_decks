@@ -39,6 +39,14 @@
   #vprev { left: 6px; } #vnext { right: 6px; }
   .vprog { height: 4px; background: #dde3ee; margin: .6rem 1rem 1rem; border-radius: 2px; overflow: hidden; cursor: pointer; }
   .vprog > div { height: 100%; width: 0; background: #3b6cf6; transition: width .2s; }
+  @property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+  @keyframes wedge { from { --a: 0deg; } to { --a: 180deg; } }
+  .wedge { position: absolute; left: 24.7961%; top: 0; width: 79.5427%; height: 100%; object-fit: fill;
+    -webkit-mask-image: conic-gradient(from calc(-1 * var(--a)), #000 0deg, #000 calc(2 * var(--a)), transparent calc(2 * var(--a)));
+            mask-image: conic-gradient(from calc(-1 * var(--a)), #000 0deg, #000 calc(2 * var(--a)), transparent calc(2 * var(--a)));
+    animation: wedge 20s linear .5s both; }
+  .vcard video.v24 { position: absolute; left: 0; top: 14.4444%; width: 100%; height: 71.1111%; object-fit: fill; }
+  #vreplay { display: none; }
   @media (max-width: 700px) { .vstage { padding: 0 8px; } .navb { display: none; } }
 </style>
 </head>
@@ -66,6 +74,7 @@
     <div class="vbar">
       <div class="vtitle">Retrieving land surface reflectance anisotropy with Sentinel-3 observations and prior BRDF model constraints &middot; RAQRS 2024</div>
       <div class="vcount" id="vcount"></div>
+      <button class="ibtn" id="vreplay" title="Replay animation" aria-label="Replay animation">&#x21BB;</button>
       <button class="ibtn" id="vfs" title="Full screen (F)" aria-label="Toggle full screen">&#x26F6;</button>
       <button class="ibtn" id="vclose" title="Close (Esc)" aria-label="Close">&#x2715;</button>
     </div>
@@ -82,6 +91,7 @@
   var N = 29, LIVE = 2, cur = 1;
   var viewer = document.getElementById('viewer'), card = document.getElementById('vcard');
   var count = document.getElementById('vcount'), fill = document.getElementById('vbarfill');
+  var replay = document.getElementById('vreplay');
   var prev = document.getElementById('vprev'), next = document.getElementById('vnext');
   var cache = {};
   function src(i) { return 'deck/s' + (i < 10 ? '0' : '') + i + '.webp'; }
@@ -92,13 +102,21 @@
       var d = document.createElement('div'); d.className = 'live';
       var c = document.getElementById('slide2').cloneNode(true); c.removeAttribute('id'); c.style.width = '100%';
       d.appendChild(c); card.appendChild(d);
+    } else if (cur === 19) {
+      var b = document.createElement('img'); b.className = 'vs'; b.src = 'deck/s19_base.webp'; b.alt = 'Slide 19'; b.draggable = false; card.appendChild(b);
+      var t = document.createElement('img'); t.className = 'wedge'; t.src = 'deck/s19_top.webp'; t.alt = ''; t.draggable = false; card.appendChild(t);
     } else {
       var im = document.createElement('img'); im.className = 'vs'; im.src = src(cur); im.alt = 'Slide ' + cur; im.draggable = false; card.appendChild(im);
+      if (cur === 24) {
+        var v = document.createElement('video'); v.className = 'v24'; v.src = 'deck/s24.mp4'; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('muted', '');
+        card.appendChild(v); var p = v.play(); if (p && p.catch) p.catch(function () {});
+      }
     }
+    replay.style.display = cur === 19 ? 'inline-flex' : 'none';
     count.textContent = cur + ' / ' + N;
     fill.style.width = (cur / N * 100) + '%';
     prev.disabled = cur === 1; next.disabled = cur === N;
-    preload(cur + 1); preload(cur - 1); preload(cur + 2);
+    preload(cur + 1); preload(cur - 1); preload(cur + 2); if (cur >= 17 && cur < 19) { new Image().src = 'deck/s19_top.webp'; }
     if (viewer.classList.contains('open')) history.replaceState(null, '', '#slide-' + cur);
   }
   function go(i) { cur = Math.max(1, Math.min(N, i)); render(); }
@@ -115,10 +133,11 @@
     else if (viewer.requestFullscreen) viewer.requestFullscreen().catch(function () {});
   }
   document.getElementById('openDeck').addEventListener('click', function () {
-    open(1); toggleFs();
+    open(1);
   });
   document.getElementById('vclose').addEventListener('click', close);
   document.getElementById('vfs').addEventListener('click', toggleFs);
+  replay.addEventListener('click', function (e) { e.stopPropagation(); render(); });
   prev.addEventListener('click', function () { go(cur - 1); });
   next.addEventListener('click', function () { go(cur + 1); });
   card.addEventListener('click', function (e) {
