@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>spaXel algorithm animation</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #111; color: #eee; display: flex; flex-direction: column; align-items: center; padding: 2rem 1rem; }
+  h1 { font-weight: 500; font-size: 1.4rem; }
+  video { max-width: 100%; width: 960px; border-radius: 6px; background: #000; }
+  a { color: #8ab4f8; }
+  p { opacity: .8; }
+  .funding { margin-top: 1.5rem; width: 960px; max-width: 100%; text-align: center; }
+  .funding p { margin: .4rem 0; }
+  .logos { display: flex; gap: 1rem; justify-content: center; align-items: center; flex-wrap: wrap; background: #fff; border-radius: 6px; padding: .8rem 1rem; margin-top: .8rem; }
+  .logos img { height: 64px; width: auto; max-width: 100%; }
+  .logos img.vito { height: 52px; }
+  .logos img.stereo { height: 56px; }
+  .logos img.dart { height: 80px; }
+  .coord { margin: .9rem 0 0; font-size: .8rem; opacity: .55; }
+</style>
+</head>
+<body>
+  <h1>spaXel algorithm animation</h1>
+  <video controls autoplay loop muted playsinline preload="auto">
+    <source src="spaxel_animation.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div class="funding">
+    <p>The spaXel algorithm was first conceived in the EheCatL project.</p>
+    <p>Funded by the Belgian Science Policy Office (<a href="https://www.belspo.be" target="_blank" rel="noopener">BELSPO</a>) through the <a href="https://eo.belspo.be" target="_blank" rel="noopener">STEREO IV programme</a>, contract SR/67/420.</p>
+    <div class="logos">
+      <a href="https://www.belspo.be" target="_blank" rel="noopener"><img src="logos/belspo.jpeg" alt="BELSPO"></a>
+      <a href="https://eo.belspo.be" target="_blank" rel="noopener"><img class="stereo" src="logos/stereo_iv.png" alt="STEREO IV programme"></a>
+      <a href="https://vito.be" target="_blank" rel="noopener"><img class="vito" src="logos/vito.png" alt="VITO"></a>
+      <a href="https://dart.omp.eu" target="_blank" rel="noopener"><img class="dart" src="logos/dart_cesbio.png" alt="DART-CESBIO"></a>
+    </div>
+    <p class="coord">Coordinator: Jonathan León-Tavares (VITO)</p>
+  </div>
+</body>
+</html>
